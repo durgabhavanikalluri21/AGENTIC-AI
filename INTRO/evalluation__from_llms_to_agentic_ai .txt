@@ -1,0 +1,222 @@
+# **Agentic AI Engineering – Lecture 1 Notes**
+
+## **1. What is Agentic AI?**
+
+- Agentic AI is an AI system that can independently perform tasks to achieve a given goal.
+- It requires minimal human guidance.
+- It can plan, reason, make decisions, and take actions.
+- It can use external tools and adapt when problems occur.
+
+**Key capabilities:**
+
+1. Planning – Breaks a task into smaller steps.
+2. Reasoning – Decides how to solve a problem.
+3. Action – Performs tasks.
+4. Tool Usage – Uses APIs, search engines, databases, etc.
+5. Adaptation – Changes its approach when something fails.
+
+## **2. Evolution of Generative AI**
+
+Generative AI has evolved through three major stages.
+
+### **Stage 1: Traditional LLMs**
+
+**LLM = Large Language Model**
+
+- Trained on large amounts of text data.
+- Understands and generates human-like text.
+- Used for text generation, translation, summarization, and question answering.
+- Works based on knowledge learned during training.
+
+**Limitations:**
+
+- Has a knowledge cutoff.
+- Cannot automatically access the latest information.
+- Cannot independently perform external actions without tools.
+
+Examples: GPT, Gemini, Claude.
+
+### **Stage 2: RAG (Retrieval-Augmented Generation)**
+
+**Definition:** RAG is a technique that connects an LLM with external knowledge sources to retrieve relevant information before generating an answer.
+
+**Working process:**
+
+1. User asks a question.
+2. System searches external documents or databases.
+3. Relevant information is retrieved.
+4. Retrieved information is passed to the LLM.
+5. LLM generates an answer.
+
+**Advantages:**
+
+- Accesses external knowledge.
+- Provides context-based answers.
+- Can use updated information when the knowledge source is updated.
+- Reduces dependence on training data alone.
+
+**Example:** Chatting with uploaded PDF documents.
+
+### **Stage 3: Agentic AI**
+
+**Definition:** Agentic AI combines LLMs, reasoning, planning, and tools to perform complex tasks autonomously.
+
+**Working process:**
+
+1. Receives a goal from the user.
+2. Understands the requirement.
+3. Creates a plan.
+4. Selects appropriate tools.
+5. Executes actions.
+6. Checks results.
+7. Adjusts its approach if necessary.
+8. Completes the task or asks for human assistance.
+
+**Examples:**
+
+- Building software applications.
+- Automating customer support.
+- Performing research.
+- Data analysis.
+- Automating business workflows.
+
+## **3. Difference Between LLM, RAG, and Agentic AI**
+
+| Feature       | LLM                   | RAG                           | Agentic AI         |
+| ------------- | --------------------- | ----------------------------- | ------------------ |
+| Main purpose  | Generate answers      | Retrieve and generate answers | Complete tasks     |
+| External data | Not automatic         | Yes                           | Yes, through tools |
+| Planning      | Limited               | Not necessarily               | Yes                |
+| Tool usage    | Not automatic         | Retrieval tools               | Multiple tools     |
+| Actions       | Mainly generates text | Retrieves information         | Performs actions   |
+
+**Remember:**
+
+- LLM = Generates.
+- RAG = Retrieves + Generates.
+- Agentic AI = Plans + Reasons + Acts.
+
+## **4. Components of Agentic AI**
+
+1. **LLM (Brain):** Understands instructions and makes decisions.
+2. **Tools:** External functions used to perform tasks.
+3. **Memory:** Stores and retrieves relevant information.
+4. **Planning:** Breaks goals into smaller tasks.
+5. **Reasoning:** Determines the next action.
+6. **Feedback:** Checks results and improves execution.
+
+## **5. What is Tool Calling?**
+
+- Tool calling allows an AI model to use external functions.
+- Tools help AI perform tasks beyond text generation.
+
+**Examples of tools:**
+
+- Web search
+- Python execution
+- Database queries
+- Calculator
+- APIs
+- File operations
+
+**Example:** An AI agent uses a Python tool to calculate student marks.
+
+## **6. Agentic AI Frameworks**
+
+Frameworks help developers build and manage AI agents.
+
+### **1. LangGraph**
+
+- Framework for building stateful AI workflows.
+- Supports nodes and edges.
+- Supports conditional decisions and loops.
+- Helps manage agent state and execution.
+
+### **2. CrewAI**
+
+- Framework for building multi-agent systems.
+- Multiple agents work together.
+- Each agent can have a specific role and responsibility.
+
+Example:
+
+- Research Agent
+- Content Writing Agent
+- Review Agent
+
+### **3. AutoGen**
+
+- Framework developed by Microsoft.
+- Supports communication and collaboration between AI agents.
+- Used to develop multi-agent applications.
+
+## **7. Applications of Agentic AI**
+
+- Software development automation.
+- Customer support automation.
+- Data analysis.
+- Research automation.
+- Document processing.
+- Business workflow automation.
+- Personal AI assistants.
+
+## **8. Career Opportunities**
+
+Skills related to Agentic AI:
+
+- AI Engineer
+- Generative AI Engineer
+- Agentic AI Developer
+- LLM Application Developer
+- Python AI Developer
+
+## **9. Important Interview Questions**
+
+**1. What is Agentic AI?**
+
+Agentic AI is an AI system that can understand goals, plan tasks, make decisions, use tools, and perform actions autonomously.
+
+**2. What is an LLM?**
+
+An LLM is a Large Language Model trained on large amounts of text data to understand and generate human-like language.
+
+**3. What is RAG?**
+
+RAG stands for Retrieval-Augmented Generation. It retrieves relevant external information and provides it to an LLM to generate context-based answers.
+
+**4. Why is RAG needed?**
+
+RAG helps LLMs access external information and overcome limitations of relying only on training knowledge.
+
+**5. What is Tool Calling?**
+
+Tool calling allows AI models to use external functions such as APIs, web search, databases, and Python execution.
+
+**6. What is LangGraph?**
+
+LangGraph is a framework for building stateful AI agent workflows using nodes, edges, and conditional execution.
+
+**7. What is a Multi-Agent System?**
+
+A multi-agent system consists of multiple AI agents working together to achieve a common goal.
+
+## **10. Learning Roadmap**
+
+| Order | Topic               |
+| ----- | ------------------- |
+| 1     | Python Fundamentals |
+| 2     | LLM Fundamentals    |
+| 3     | Prompt Engineering  |
+| 4     | Embeddings          |
+| 5     | RAG                 |
+| 6     | Vector Databases    |
+| 7     | AI Agents           |
+| 8     | Tool Calling        |
+| 9     | LangGraph           |
+| 10    | CrewAI              |
+| 11    | AutoGen             |
+| 12    | Agentic AI Projects |
+
+Lecture 1 Completed
+
+**Key takeaway:** Agentic AI is the next step in Generative AI, where AI moves beyond generating answers and starts performing tasks using planning, reasoning, and tools.

@@ -1,0 +1,218 @@
+# **Agentic AI – Lecture 2 Notes**
+
+## **1. What is Agentic AI?**
+
+**Definition:** Agentic AI is an AI system that can independently understand a goal, create a plan, execute tasks, make decisions, and adapt to changes with minimal human intervention.
+
+**Main workflow:**
+
+1. Receive a goal.
+2. Understand the requirement.
+3. Create a plan.
+4. Execute tasks.
+5. Observe results.
+6. Adapt if necessary.
+7. Complete the goal.
+
+## **2. Core Characteristics of Agentic AI**
+
+There are six major characteristics.
+
+### **1. Autonomy**
+
+- Ability to make decisions independently.
+- Performs tasks without continuous human instructions.
+- Can select actions based on the situation.
+- May use Human-in-the-Loop (HITL) for important decisions.
+
+### **2. Goal-Oriented**
+
+- Works toward a specific objective.
+- Maintains focus on the assigned goal.
+- Selects actions based on the desired result.
+
+### **3. Planning**
+
+- Breaks complex tasks into smaller tasks.
+- Determines the sequence of actions.
+- Identifies the resources required.
+- Creates a step-by-step execution plan.
+
+### **4. Reasoning**
+
+- Uses LLMs to understand information.
+- Evaluates different options.
+- Selects appropriate tools.
+- Makes decisions based on available information.
+- Handles errors and unexpected situations.
+
+### **5. Adaptability**
+
+- Changes its strategy based on feedback.
+- Handles unexpected conditions.
+- Corrects errors.
+- Selects alternative approaches when necessary.
+
+### **6. Context Awareness**
+
+- Understands the current task and conversation.
+- Uses memory to retain relevant information.
+- Maintains context across interactions.
+
+**Types of Memory:**
+
+| Short-Term Memory                   | Long-Term Memory                  |
+| ----------------------------------- | --------------------------------- |
+| Stores current conversation context | Stores information for future use |
+| Used during ongoing tasks           | Used across multiple interactions |
+| Temporary                           | Persistent                        |
+
+## **3. Components of an Agentic AI System**
+
+An Agentic AI system consists of five major components.
+
+### **1. Brain (LLM)**
+
+- The brain of the AI agent.
+- Responsible for reasoning and decision-making.
+- Understands user instructions.
+- Selects appropriate actions.
+- Generates responses.
+
+Examples: GPT, Gemini, Claude.
+
+### **2. Orchestrator**
+
+- Manages the overall execution of the AI agent.
+- Controls task sequencing.
+- Coordinates different components.
+- Manages tool calling.
+- Handles workflow execution and routing.
+
+**Examples of Orchestration Frameworks:**
+
+- LangGraph
+- CrewAI
+- AutoGen
+
+### **3. Tools**
+
+- External resources used by AI agents to perform actions.
+- Help agents interact with external systems.
+
+**Examples:**
+
+- Web Search APIs
+- Python Interpreter
+- Databases
+- Calendar APIs
+- Calculator
+- File Systems
+
+### **4. Memory**
+
+- Stores conversation history and relevant information.
+- Maintains the current task state.
+- Helps agents remember previous interactions.
+- Provides context for future decisions.
+
+**Types:**
+
+- Short-term memory
+- Long-term memory
+
+### **5. Supervisor**
+
+- Monitors the AI agent's actions.
+- Provides human approval when required.
+- Enforces safety rules and guardrails.
+- Handles uncertain or sensitive decisions.
+- Prevents unauthorized actions.
+
+**Important concept: Human-in-the-Loop (HITL)**
+
+HITL means involving a human in the AI decision-making process when approval, verification, or intervention is required.
+
+## **4. Agentic AI Architecture**
+
+[Building Modern AI Agents: A Comprehensive Architecture Guide](https://images.openai.com/static-rsc-4/9QmGfC65Oa5KuLv_-sYk7DVnZ1t0cfs7LcjvYf5_TA5aIIktKyYVELz00hSDZtVfr1zyfC_2ztGWwOu9ZgdnPv224KaXR45ktCHKbYAm6h5os7WZW-aga3druOFieyT8N1oqumab-19xUfUI1JZx3QrUWomZfNAj-x8hUqJV7Zo?purpose=inline)
+
+[linkedin.com](https://www.linkedin.com/pulse/building-modern-ai-agents-comprehensive-architecture-guide-gupta-jht1f?utm_source=chatgpt.com)
+
+| Component    | Responsibility                  |
+| ------------ | ------------------------------- |
+| Brain        | Reasoning and decision-making   |
+| Orchestrator | Workflow management             |
+| Tools        | External task execution         |
+| Memory       | Storing information and context |
+| Supervisor   | Human approval and safety       |
+
+## **5. Important Differences**
+
+### **Traditional Chatbot vs Agentic AI**
+
+| Traditional Chatbot        | Agentic AI                    |
+| -------------------------- | ----------------------------- |
+| Responds to user questions | Works toward user goals       |
+| Mainly generates text      | Performs actions              |
+| Limited planning           | Multi-step planning           |
+| Limited tool usage         | Can use multiple tools        |
+| Mostly reactive            | Can act autonomously          |
+| Limited task execution     | Can execute complex workflows |
+
+## **6. Important Interview Questions**
+
+**Q1. What are the main characteristics of Agentic AI?**
+
+Autonomy, goal orientation, planning, reasoning, adaptability, and context awareness.
+
+**Q2. What is autonomy in Agentic AI?**
+
+Autonomy is the ability of an AI agent to make decisions and perform tasks independently with minimal human intervention.
+
+**Q3. What is Human-in-the-Loop (HITL)?**
+
+HITL is a mechanism that involves human approval or intervention in AI workflows to ensure safety and correctness.
+
+**Q4. What is the role of an LLM in Agentic AI?**
+
+An LLM acts as the brain of an AI agent. It understands instructions, performs reasoning, and makes decisions.
+
+**Q5. What is an orchestrator?**
+
+An orchestrator manages the workflow of an AI agent by coordinating tasks, tools, and execution sequences.
+
+**Q6. What is the role of memory?**
+
+Memory stores conversation history, task information, and relevant context for future interactions.
+
+**Q7. What is the difference between short-term and long-term memory?**
+
+Short-term memory stores temporary information related to the current task, whereas long-term memory stores information that can be used in future interactions.
+
+**Q8. What is the role of a supervisor?**
+
+A supervisor monitors agent activities, enforces safety rules, and requests human approval when necessary.
+
+## **7. Quick Revision**
+
+**Six characteristics**
+
+1. Autonomy
+2. Goal-Oriented
+3. Planning
+4. Reasoning
+5. Adaptability
+6. Context Awareness
+
+**Five components**
+
+1. Brain – LLM
+2. Orchestrator – Workflow management
+3. Tools – External actions
+4. Memory – Information storage
+5. Supervisor – Human approval and safety
+
+Lecture 2 Notes Completed
+
+**Key takeaway:** Agentic AI combines an LLM, orchestrator, tools, memory, and supervisor to achieve goals through autonomous and controlled task execution.
