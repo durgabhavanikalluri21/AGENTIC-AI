@@ -1,0 +1,222 @@
+# **Agentic AI – Lecture 3 Notes**
+
+## **Topic: Asynchronous Programming in Python**
+
+## **1. What is Asynchronous Programming?**
+
+**Definition:** Asynchronous programming allows multiple tasks to make progress without waiting for each task to finish sequentially.
+
+- Improves application performance.
+- Avoids blocking the main program.
+- Useful for handling multiple operations.
+- Reduces waiting time during network and database operations.
+
+**Importance in Agentic AI:**
+
+Frameworks such as LangGraph, AutoGen, and CrewAI use asynchronous execution to handle multiple operations efficiently.
+
+Examples:
+
+- API requests
+- Database queries
+- Web searches
+- Multiple AI agent tasks
+
+## **2. Synchronous Programming**
+
+**Definition:** Synchronous programming executes tasks one after another. Each task must finish before the next task starts.
+
+**Characteristics:**
+
+- Sequential execution.
+- One task waits for another.
+- Blocking execution.
+- Takes more time when tasks involve waiting.
+
+**Example:**
+
+```
+import timedef task1():    print("Task 1 started")    time.sleep(3)    print("Task 1 completed")def task2():    print("Task 2 started")    time.sleep(3)    print("Task 2 completed")task1()task2()
+```
+
+**Total execution time: 6 seconds.**
+
+## **3. Asynchronous Programming**
+
+**Definition:** Asynchronous programming allows a program to pause a task while it waits for an operation and execute other tasks during that waiting time.
+
+**Characteristics:**
+
+- Non-blocking execution.
+- Multiple tasks can make progress concurrently.
+- Reduces waiting time.
+- Efficient for I/O-bound operations.
+
+**Example:**
+
+```
+import asyncioasync def task1():    print("Task 1 started")    await asyncio.sleep(3)    print("Task 1 completed")async def task2():    print("Task 2 started")    await asyncio.sleep(3)    print("Task 2 completed")async def main():    await asyncio.gather(task1(), task2())asyncio.run(main())
+```
+
+**Total execution time: Approximately 3 seconds.**
+
+## **4. Difference Between Synchronous and Asynchronous**
+
+| Synchronous                  | Asynchronous                               |
+| ---------------------------- | ------------------------------------------ |
+| Executes tasks sequentially  | Allows tasks to make progress concurrently |
+| Blocking execution           | Non-blocking execution                     |
+| Waits for one task to finish | Can switch to another task while waiting   |
+| More waiting time            | Less waiting time for I/O operations       |
+| Simple execution model       | Uses async and await                       |
+
+## **5. What is a Subroutine?**
+
+**Definition:** A subroutine is a normal function that executes instructions sequentially and returns a result when completed.
+
+Example:
+
+```
+def greet():    print("Hello")    print("Welcome")greet()
+```
+
+**Characteristics:**
+
+- Normal function.
+- Executes step by step.
+- Uses `def` keyword.
+- Returns using `return`.
+
+## **6. What is a Coroutine?**
+
+**Definition:** A coroutine is a special function that can pause its execution and resume later.
+
+**Characteristics:**
+
+- Created using `async def`.
+- Uses `await` to pause execution.
+- Supports asynchronous operations.
+- Allows other tasks to execute while waiting.
+
+Example:
+
+```
+import asyncioasync def greet():    print("Hello")    await asyncio.sleep(2)    print("Welcome")asyncio.run(greet())
+```
+
+## **7. Important Python Keywords**
+
+| Keyword  | Meaning                                                 |
+| -------- | ------------------------------------------------------- |
+| `async`  | Defines an asynchronous function                        |
+| `await`  | Pauses coroutine execution until an awaitable completes |
+| `def`    | Defines a normal function                               |
+| `return` | Returns a value from a function                         |
+
+## **8. What is asyncio?**
+
+**Definition:** `asyncio` is a built-in Python library used to write asynchronous programs.
+
+**Important functions:**
+
+| Function                | Purpose                                                    |
+| ----------------------- | ---------------------------------------------------------- |
+| `asyncio.run()`         | Starts and runs an asynchronous main function              |
+| `asyncio.sleep()`       | Pauses a coroutine without blocking the event loop         |
+| `asyncio.gather()`      | Runs multiple awaitables concurrently and collects results |
+| `asyncio.create_task()` | Schedules a coroutine as a task                            |
+
+## **9. What is Parallelism?**
+
+**Definition:** Parallelism means executing multiple tasks at exactly the same time using multiple CPU cores or processors.
+
+**Characteristics:**
+
+- Tasks execute simultaneously.
+- Uses multiple CPU cores.
+- Useful for CPU-intensive operations.
+
+Example: Processing multiple large images using multiple CPU cores.
+
+## **10. What is Concurrency?**
+
+**Definition:** Concurrency means managing multiple tasks during overlapping periods by switching between tasks when one is waiting.
+
+**Characteristics:**
+
+- Multiple tasks make progress.
+- Tasks do not necessarily execute at exactly the same time.
+- Can be achieved using asynchronous programming.
+- Useful for I/O-bound operations.
+
+Example: Fetching weather data while waiting for news API results.
+
+## **11. Difference Between Concurrency and Parallelism**
+
+| Concurrency                         | Parallelism                            |
+| ----------------------------------- | -------------------------------------- |
+| Manages multiple tasks              | Executes multiple tasks simultaneously |
+| Tasks take turns making progress    | Tasks run at the same time             |
+| Does not require multiple CPU cores | Often uses multiple CPU cores          |
+| Useful for I/O-bound tasks          | Useful for CPU-bound tasks             |
+| Example: Async API requests         | Example: Multiprocessing               |
+
+## **12. Real-World Applications in Agentic AI**
+
+Asynchronous programming is useful when an AI agent needs to:
+
+1. Call multiple APIs.
+2. Retrieve information from databases.
+3. Perform multiple web searches.
+4. Communicate with multiple agents.
+5. Handle multiple user requests.
+6. Execute independent tasks efficiently.
+
+## **13. Important Interview Questions**
+
+**Q1. What is asynchronous programming?**
+
+Asynchronous programming allows tasks to make progress without blocking the program while waiting for operations to complete.
+
+**Q2. What is the difference between synchronous and asynchronous programming?**
+
+Synchronous programming executes tasks sequentially, whereas asynchronous programming allows tasks to make progress concurrently.
+
+**Q3. What is a coroutine?**
+
+A coroutine is a special function defined using `async def` that can pause and resume execution using `await`.
+
+**Q4. What is the use of async and await?**
+
+- `async` defines an asynchronous function.
+- `await` pauses the coroutine until an asynchronous operation completes.
+
+**Q5. What is asyncio?**
+
+Asyncio is Python's built-in library for writing concurrent asynchronous programs.
+
+**Q6. What is the difference between concurrency and parallelism?**
+
+Concurrency manages multiple tasks with overlapping execution, whereas parallelism executes multiple tasks at the same time.
+
+**Q7. Why is asynchronous programming important in Agentic AI?**
+
+It allows AI agents to handle multiple API calls, database queries, and network operations efficiently without blocking execution.
+
+## **14. Quick Revision**
+
+**Important concepts**
+
+- Synchronous = Sequential execution.
+- Asynchronous = Non-blocking execution.
+- Subroutine = Normal function.
+- Coroutine = Pausable and resumable function.
+- `async` = Defines coroutine.
+- `await` = Waits without blocking the event loop.
+- asyncio = Python asynchronous library.
+- Concurrency = Managing multiple tasks.
+- Parallelism = Simultaneous execution.
+
+Lecture 3 Completed
+
+**Key takeaway:** Asynchronous programming helps Agentic AI systems execute multiple I/O operations efficiently, reducing waiting time and improving overall performance.
