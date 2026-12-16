@@ -1,0 +1,332 @@
+# **Agentic AI – Lecture 4 Notes**
+
+## **Topic: Pydantic in Python**
+
+## **1. What is Pydantic?**
+
+**Definition:** Pydantic is a Python library used for data validation, type checking, and data serialization using Python type hints.
+
+**Main purposes:**
+
+- Validates input data.
+- Checks data types.
+- Ensures required fields are present.
+- Applies validation rules.
+- Converts data into structured formats.
+- Helps handle structured LLM outputs.
+
+**Why is Pydantic important in Agentic AI?**
+
+- LLMs can generate incorrect or unstructured outputs.
+- Pydantic validates the generated data.
+- Ensures AI agents receive structured and valid inputs.
+- Reduces runtime errors caused by invalid data.
+
+## **2. Why Do We Need Pydantic?**
+
+Without Pydantic:
+
+- Manual type checking is required.
+- Many `if-else` conditions are needed.
+- Missing fields must be checked manually.
+- Invalid values can cause errors.
+- Code becomes lengthy and difficult to maintain.
+
+With Pydantic:
+
+- Automatic data validation.
+- Type checking using type hints.
+- Required field validation.
+- Custom validation rules.
+- Clear validation error messages.
+
+## **3. Installing Pydantic**
+
+```
+pip install pydantic
+```
+
+For email validation:
+
+```
+pip install "pydantic[email]"
+```
+
+## **4. BaseModel**
+
+**Definition:** `BaseModel` is the main class in Pydantic used to define data models and validation schemas.
+
+**Example:**
+
+```
+from pydantic import BaseModelclass Student(BaseModel):    name: str    age: int    marks: floatstudent = Student(    name="Gayathri",    age=21,    marks=85.5)print(student)
+```
+
+**Output:**
+
+```
+name='Gayathri' age=21 marks=85.5
+```
+
+**Important points:**
+
+- Import `BaseModel` from Pydantic.
+- Create a class that inherits from `BaseModel`.
+- Define fields using type hints.
+- Pydantic validates the input when an object is created.
+
+## **5. Data Validation**
+
+Pydantic checks whether the provided values match the defined schema.
+
+Example:
+
+```
+from pydantic import BaseModelclass Student(BaseModel):    name: str    age: intstudent = Student(name="Ravi", age="21")print(student)
+```
+
+Pydantic can convert compatible input types, such as the string `"21"` into integer `21`.
+
+**Invalid input example:**
+
+```
+student = Student(name="Ravi", age="hello")
+```
+
+This raises a `ValidationError`.
+
+## **6. Required and Optional Fields**
+
+### **Required Fields**
+
+Fields without default values are required.
+
+```
+from pydantic import BaseModelclass Student(BaseModel):    name: str    age: int
+```
+
+Both `name` and `age` must be provided.
+
+### **Optional Fields**
+
+Fields can be optional using `Optional` or a union with `None`.
+
+```
+from pydantic import BaseModelclass Student(BaseModel):    name: str    age: int | None = None
+```
+
+Here, `age` is optional.
+
+## **7. Using EmailStr and AnyUrl**
+
+Pydantic provides special types for validating email addresses and URLs.
+
+### **EmailStr**
+
+Used to validate email formats.
+
+```
+from pydantic import BaseModel, EmailStrclass User(BaseModel):    name: str    email: EmailStruser = User(    name="Ravi",    email="ravi@gmail.com")print(user)
+```
+
+### **AnyUrl**
+
+Used to validate URL formats.
+
+```
+from pydantic import BaseModel, AnyUrlclass Website(BaseModel):    url: AnyUrlsite = Website(url="https://www.google.com")print(site)
+```
+
+## **8. Field()**
+
+**Definition:** `Field()` is used to add extra validation rules and constraints to model fields.
+
+**Example:**
+
+```
+from pydantic import BaseModel, Fieldclass Student(BaseModel):    name: str    age: int = Field(gt=0, lt=100)    marks: float = Field(ge=0, le=100)
+```
+
+**Important Field constraints:**
+
+| Constraint   | Meaning                  |
+| ------------ | ------------------------ |
+| `gt`         | Greater than             |
+| `lt`         | Less than                |
+| `ge`         | Greater than or equal to |
+| `le`         | Less than or equal to    |
+| `min_length` | Minimum string length    |
+| `max_length` | Maximum string length    |
+| `default`    | Default value            |
+
+Example:
+
+```
+name: str = Field(min_length=3, max_length=20)
+```
+
+## **9. Annotated**
+
+**Definition:** `Annotated` adds extra metadata or validation rules to a type without changing its basic type.
+
+Example:
+
+```
+from typing import Annotatedfrom pydantic import BaseModel, Fieldclass Student(BaseModel):    age: Annotated[int, Field(gt=0, lt=100)]
+```
+
+Here:
+
+- `int` defines the data type.
+- `Field(gt=0, lt=100)` defines validation constraints.
+
+## **10. Field Validator**
+
+**Definition:** `@field_validator` is used to apply custom validation or transformation to an individual field.
+
+Example:
+
+```
+from pydantic import BaseModel, field_validatorclass Student(BaseModel):    name: str    @field_validator("name")    @classmethod    def validate_name(cls, value):        if not value.isalpha():            raise ValueError("Name must contain only letters")        return valuestudent = Student(name="Gayathri")print(student)
+```
+
+**Uses:**
+
+- Validate individual fields.
+- Apply custom conditions.
+- Transform input values.
+- Reject invalid data.
+
+## **11. Model Validator**
+
+**Definition:** `@model_validator` is used to validate multiple fields together or apply rules to the entire model.
+
+Example:
+
+```
+from pydantic import BaseModel, model_validatorclass Student(BaseModel):    age: int    guardian_age: int    @model_validator(mode="after")    def check_age(self):        if self.guardian_age <= self.age:            raise ValueError("Guardian must be older")        return selfstudent = Student(age=20, guardian_age=45)print(student)
+```
+
+**Modes:**
+
+- `before` – Validates or modifies input before model validation.
+- `after` – Validates the model after field validation.
+
+## **12. Nested Models**
+
+**Definition:** Nested models allow one Pydantic model to be used as a field inside another model.
+
+Example:
+
+```
+from pydantic import BaseModelclass Address(BaseModel):    city: str    pincode: intclass Student(BaseModel):    name: str    address: Addressstudent = Student(    name="Gayathri",    address={        "city": "Vijayawada",        "pincode": 520001    })print(student)
+```
+
+**Uses:**
+
+- Organizing complex data.
+- Representing related information.
+- Validating nested JSON structures.
+
+## **13. Serialization**
+
+**Definition:** Serialization converts Pydantic model objects into formats such as dictionaries and JSON.
+
+### **model_dump()**
+
+Converts the model into a Python dictionary.
+
+```
+student_dict = student.model_dump()print(student_dict)
+```
+
+### **model_dump_json()**
+
+Converts the model into a JSON string.
+
+```
+student_json = student.model_dump_json()print(student_json)
+```
+
+**Difference:**
+
+| Method              | Output            |
+| ------------------- | ----------------- |
+| `model_dump()`      | Python dictionary |
+| `model_dump_json()` | JSON string       |
+
+## **14. Dictionary and JSON Input**
+
+Pydantic supports creating model objects from dictionaries and JSON strings.
+
+### **Dictionary Input**
+
+```
+from pydantic import BaseModelclass Student(BaseModel):    name: str    age: intdata = {"name": "Ravi", "age": 21}student = Student(**data)print(student)
+```
+
+### **JSON Input**
+
+```
+student = Student.model_validate_json(    '{"name": "Ravi", "age": 21}')print(student)
+```
+
+## **15. Important Pydantic Concepts – Quick Revision**
+
+| Concept             | Purpose                         |
+| ------------------- | ------------------------------- |
+| `BaseModel`         | Defines data models             |
+| Type hints          | Define expected data types      |
+| `EmailStr`          | Validates email addresses       |
+| `AnyUrl`            | Validates URLs                  |
+| `Field()`           | Adds constraints                |
+| `Annotated`         | Adds metadata to types          |
+| `field_validator`   | Validates individual fields     |
+| `model_validator`   | Validates multiple fields/model |
+| Nested Models       | Handles complex data            |
+| `model_dump()`      | Converts model to dictionary    |
+| `model_dump_json()` | Converts model to JSON          |
+
+## **16. Important Interview Questions**
+
+**Q1. What is Pydantic?**
+
+Pydantic is a Python library used for data validation and serialization using type hints.
+
+**Q2. What is BaseModel?**
+
+BaseModel is the main class used to define Pydantic models and validate their data.
+
+**Q3. What is the difference between field_validator and model_validator?**
+
+- `field_validator` validates an individual field.
+- `model_validator` validates multiple fields or the entire model.
+
+**Q4. What is Field() in Pydantic?**
+
+Field() is used to define constraints, default values, and metadata for model fields.
+
+**Q5. What is Annotated?**
+
+Annotated is used to attach additional metadata or validation rules to a type.
+
+**Q6. What is serialization?**
+
+Serialization converts structured model data into formats such as dictionaries or JSON.
+
+**Q7. Why is Pydantic useful in Agentic AI?**
+
+Pydantic ensures that data received from LLMs, APIs, and tools follows a defined structure and validation rules.
+
+Lecture 4 Completed
+
+**Important concepts to remember**
+
+1. Pydantic – Data validation.
+2. BaseModel – Schema creation.
+3. Field – Field constraints.
+4. Annotated – Metadata.
+5. field_validator – Single-field validation.
+6. model_validator – Model-level validation.
+7. Nested Models – Complex data structures.
+8. Serialization – Dictionary and JSON conversion.
