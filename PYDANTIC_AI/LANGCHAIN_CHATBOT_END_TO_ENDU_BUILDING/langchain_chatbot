@@ -1,0 +1,401 @@
+# **Agentic AI – Lecture 5 Notes**
+
+## **Topic: Building, Testing and Deploying a Single AI Agent Using LangChain**
+
+## **1. Introduction to AI Agents**
+
+**Definition:** An AI agent is a system that uses an LLM as its reasoning brain and connects it with external tools to perform tasks.
+
+**Main components:**
+
+1. LLM – Brain of the agent.
+2. Tools – Perform external actions.
+3. APIs – Connect to external services.
+4. Memory – Stores relevant information.
+5. Agent Executor – Controls agent execution.
+
+**Technologies used in this project:**
+
+- Python
+- LangChain
+- Tavily Search API
+- Pydantic
+- Streamlit
+- Conda
+- GitHub
+- Render
+
+## **2. Project Setup and Environment**
+
+### **Step 1: Create a Conda Environment**
+
+Conda is used to create and manage isolated Python environments.
+
+```
+conda create -n agent_env python=3.11
+```
+
+Activate the environment:
+
+```
+conda activate agent_env
+```
+
+### **Step 2: Install Required Packages**
+
+```
+pip install langchain langchain-classic langchain-community
+pip install langchain-openai
+pip install tavily-python
+pip install python-dotenv
+pip install streamlit
+```
+
+### **Step 3: Configure API Keys**
+
+Create a file named `.env`.
+
+```
+OPENAI_API_KEY=your_api_key
+TAVILY_API_KEY=your_api_key
+```
+
+**Purpose of&#x20;**`.env`**:**
+
+- Stores API keys.
+- Keeps sensitive information outside source code.
+- Helps manage environment variables.
+
+Load environment variables:
+
+```
+from dotenv import load_dotenvload_dotenv()
+```
+
+## **3. What is LangChain?**
+
+**Definition:** LangChain is a framework used to build applications powered by Large Language Models (LLMs).
+
+**Main uses:**
+
+- Connects LLMs with external tools.
+- Manages prompts.
+- Supports agent creation.
+- Integrates APIs and data sources.
+- Helps build AI applications.
+
+## **4. What is ReAct?**
+
+**ReAct = Reasoning + Acting**
+
+ReAct is an approach where an AI agent reasons about a task, performs an action using a tool, observes the result, and decides what to do next.
+
+### **ReAct Loop**
+
+[What Are AI Agents? Architecture Explained](https://images.openai.com/static-rsc-4/89SJsv6ydg_DGHFW7wtDJg_GjNiSVwja51hvUf6bAytzE9cFvR4aciXabW9N7qoWq_AkBwMR8CogM6zXNCEBlo9RTDVVlB5kkLBz2yFzP4jufOdo-KRpLCrEr0z-0DvxY-R5Nb1CnvV7LG9_sHkhmMP1eHa45zPMzXakWAtRm6c?purpose=inline)
+
+[automationswitch.com](https://automationswitch.com/ai-workflows/what-are-ai-agents-how-do-they-work?utm_source=chatgpt.com)
+
+Three main steps:
+
+1. **Thought:** Agent thinks about what to do.
+2. **Action:** Agent selects and uses a tool.
+3. **Observation:** Agent receives the tool result.
+
+The loop continues until the agent can provide a final answer.
+
+**Example:**
+
+User: What is the current weather in Hyderabad?
+
+- Thought: I need current weather information.
+- Action: Call the weather tool.
+- Observation: Receive weather information.
+- Final Answer: Display the weather details.
+
+## **5. What is Tavily?**
+
+**Definition:** Tavily is a search API designed to provide web search capabilities for AI applications and agents.
+
+**Uses:**
+
+- Searches the internet.
+- Retrieves relevant information.
+- Provides search results to AI agents.
+- Helps agents answer questions using external information.
+
+**Python example:**
+
+```
+from langchain_community.tools.tavily_search import TavilySearchResultssearch_tool = TavilySearchResults(max_results=3)
+```
+
+## **6. What is a Tool in LangChain?**
+
+**Definition:** A tool is a function that allows an AI agent to interact with external services or perform specific tasks.
+
+**Examples:**
+
+- Web search tool.
+- Weather tool.
+- Calculator tool.
+- Database tool.
+- API tool.
+
+### **Creating a Custom Tool**
+
+A custom tool is a user-defined function that an AI agent can call.
+
+Example:
+
+```
+from langchain.tools import tool@tooldef get_weather(city: str) -> str:    """Get weather information for a city."""    return f"Weather information for {city}"
+```
+
+**Important:** This is a simplified example. A real weather tool must connect to a weather API to retrieve actual weather data.
+
+## **7. What is create_react_agent?**
+
+**Definition:** `create_react_agent` creates a ReAct-based agent using an LLM, tools, and a prompt.
+
+**Main inputs:**
+
+- LLM
+- Tools
+- Prompt
+
+Example:
+
+```
+from langchain_classic.agents import create_react_agentagent = create_react_agent(    llm,    tools,    prompt)
+```
+
+## **8. What is AgentExecutor?**
+
+**Definition:** AgentExecutor runs the agent and manages its interaction with tools.
+
+**Responsibilities:**
+
+- Executes agent actions.
+- Calls selected tools.
+- Collects observations.
+- Continues the ReAct loop.
+- Returns the final response.
+
+Example:
+
+```
+from langchain_classic.agents import AgentExecutoragent_executor = AgentExecutor(    agent=agent,    tools=tools,    verbose=True)
+```
+
+**What is verbose=True?**
+
+- Displays intermediate execution steps.
+- Shows agent reasoning/action logs.
+- Helps developers debug agent execution.
+
+**Invoking the agent:**
+
+```
+response = agent_executor.invoke({    "input": "Search for AI news"})print(response)
+```
+
+## **9. What is Streamlit?**
+
+**Definition:** Streamlit is a Python framework used to create interactive web applications.
+
+**Uses:**
+
+- Creates user interfaces.
+- Displays AI responses.
+- Accepts user inputs.
+- Builds AI-powered applications without extensive frontend coding.
+
+### **Creating a Streamlit Application**
+
+Create a file named `app.py`.
+
+```
+import streamlit as stst.title("AI Weather Assistant")city = st.text_input("Enter city name")if st.button("Get Weather"):    st.write(f"Fetching weather for {city}")
+```
+
+Run the application:
+
+```
+streamlit run app.py
+```
+
+**Main Streamlit functions:**
+
+| Function          | Purpose                 |
+| ----------------- | ----------------------- |
+| `st.title()`      | Displays a title        |
+| `st.write()`      | Displays text or output |
+| `st.text_input()` | Accepts text input      |
+| `st.button()`     | Creates a button        |
+| `st.selectbox()`  | Creates a dropdown      |
+| `st.markdown()`   | Displays Markdown       |
+
+## **10. Project Testing**
+
+Testing ensures that the AI agent works correctly.
+
+**Testing steps:**
+
+1. Check API keys.
+2. Test the Tavily search tool.
+3. Test the custom weather tool.
+4. Test the ReAct agent.
+5. Check tool execution.
+6. Test the Streamlit interface.
+7. Handle errors and invalid inputs.
+
+## **11. What is GitHub?**
+
+**Definition:** GitHub is a platform used to store, manage, and collaborate on code repositories.
+
+**Purpose:**
+
+- Stores project code.
+- Tracks code changes.
+- Supports version control.
+- Allows collaboration.
+- Helps connect projects to deployment platforms.
+
+### **Git Commands**
+
+```
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin YOUR_GITHUB_URL
+git push -u origin main
+```
+
+## **12. What is .gitignore?**
+
+**Definition:** `.gitignore` is a file that specifies which files and folders Git should not track.
+
+Example:
+
+```
+.env
+__pycache__/
+.venv/
+*.pyc
+```
+
+**Important:** Never upload API keys or passwords to GitHub.
+
+## **13. What is Render?**
+
+**Definition:** Render is a cloud platform used to deploy and host web applications.
+
+**Uses:**
+
+- Hosts applications online.
+- Supports Python applications.
+- Connects with GitHub repositories.
+- Provides deployment and hosting services.
+
+### **Deployment Steps**
+
+1. Push project code to GitHub.
+2. Create an account on Render.
+3. Connect the GitHub repository.
+4. Create a Web Service.
+5. Configure build and start commands.
+6. Add API keys as environment variables.
+7. Deploy the application.
+8. Access the application using its public URL.
+
+**Streamlit start command:**
+
+```
+streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+```
+
+## **14. Complete Project Architecture**
+
+[Building Your First Production-Ready AI Agent with LangChain | by Garimakansal | Feb, 2026 | Medium](https://images.openai.com/static-rsc-4/CdxN5pm663Y0Cd2GDKUytCeA1T5yCMRWaOU2VMUqiW5iVqKM-Qr4Yd-KetnD9ge6_1ZpMXdW09AbfTQ7OeGf1gQrqQNF9dZilVu60GzLLT0LhVChGfCq3HYUokXn8aK6Cp3YFXbcvMR64mVFBI8e7qa9aGekwua4oz7XKYDdBvI?purpose=inline)
+
+[medium.com](https://medium.com/%40garimakansal22/building-your-first-production-ready-ai-agent-with-langchain-905e16a7c933?utm_source=chatgpt.com)
+
+**Project workflow:**
+
+1. User enters a question in Streamlit.
+2. Streamlit sends the input to the agent.
+3. LLM understands the question.
+4. ReAct agent decides which tool to use.
+5. AgentExecutor executes the selected tool.
+6. Tool returns the result.
+7. LLM generates the final response.
+8. Streamlit displays the answer.
+
+## **15. Important Interview Questions**
+
+**Q1. What is LangChain?**
+
+LangChain is a framework used to develop LLM-powered applications by connecting language models with tools, APIs, and data sources.
+
+**Q2. What is ReAct?**
+
+ReAct stands for Reasoning and Acting. It allows an AI agent to think, perform actions using tools, and observe results.
+
+**Q3. What is Tavily?**
+
+Tavily is a search API that helps AI agents retrieve relevant information from the internet.
+
+**Q4. What is AgentExecutor?**
+
+AgentExecutor manages agent execution, tool calling, observations, and final responses.
+
+**Q5. What is a custom tool?**
+
+A custom tool is a user-defined function that allows an AI agent to perform a specific task.
+
+**Q6. What is Streamlit?**
+
+Streamlit is a Python framework used to build interactive web applications.
+
+**Q7. What is the purpose of&#x20;**`.env`**?**
+
+It stores sensitive information such as API keys outside the main source code.
+
+**Q8. What is&#x20;**`.gitignore`**?**
+
+It specifies files and folders that Git should ignore.
+
+**Q9. What is Render?**
+
+Render is a cloud platform used to deploy and host web applications.
+
+**Q10. What is the difference between LangChain and LangGraph?**
+
+- LangChain provides components for building LLM applications and agents.
+- LangGraph provides graph-based workflow orchestration with state management and control over agent execution.
+
+## **16. Quick Revision**
+
+**Important concepts**
+
+| Concept       | Remember                  |
+| ------------- | ------------------------- |
+| LangChain     | LLM application framework |
+| ReAct         | Reasoning + Acting        |
+| Thought       | Agent reasoning           |
+| Action        | Tool execution            |
+| Observation   | Tool result               |
+| Tavily        | Web search API            |
+| Custom Tool   | User-defined function     |
+| AgentExecutor | Executes agent            |
+| Streamlit     | Web UI framework          |
+| `.env`        | Stores API keys           |
+| `.gitignore`  | Ignores files in Git      |
+| GitHub        | Code repository hosting   |
+| Render        | Cloud deployment          |
+
+Lecture 5 Completed
+
+**Key takeaway:** In this project, LangChain is used to build a single AI agent that follows the ReAct pattern, uses Tavily and custom tools, provides a Streamlit interface, and is deployed using Render.
